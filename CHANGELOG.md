@@ -19,7 +19,8 @@ Al publicar v1.1.0 todo este bloque pasa a la sección [1.1.0].
 - _(Integrante 3)_ Pruebas de especialidades y recepcionistas; ejecución automática en GitHub Actions (#3, PR #__) – @usuario3
 
 ### Documentación
-- _(Integrante 1)_ Guía de instalación con pgAdmin y solución de problemas (#1, PR #__) – @usuario1
+- Guía de trabajo en equipo con Git y archivo de prueba para conflictos (`docs/GUIA_GIT_EQUIPO.md`, `docs/pruebas/`) (#1, PR #__) – @Jackssuwu
+- Guía de instalación con pgAdmin, configuración y solución de problemas (`docs/INSTALACION.md`) (#1, PR #__) – @Jackssuwu
 - _(Integrante 4)_ Documentación de la API, modelo de datos y manual de usuario (#4, PR #__) – @usuario4
 
 ### Cambiado
@@ -28,13 +29,12 @@ Al publicar v1.1.0 todo este bloque pasa a la sección [1.1.0].
 
 ## [1.0.0] - 2026-12-09
 
-Primera versión estable registrada en Git. Corresponde al proyecto con la base de datos y el código alineados y funcionando.
+Primera versión estable registrada en Git. Corresponde al proyecto de la semana 13 con la base de datos y el código alineados y funcionando.
 
 ### Agregado
 - Repositorio con estructura `backend/`, `frontend/`, `database/`, `docs/` y `.github/`.
 - `README.md` con descripción, instalación y flujo de trabajo; `.gitignore` que excluye dependencias y archivos `.env`.
 - Plantillas de GitHub para solicitudes de cambio, reportes de error y pull requests.
-- Guía del equipo (`docs/GUIA_GIT_EQUIPO.md`) y archivo de prueba para el ejercicio de conflictos.
 - Script `backend/scripts/cambiar-password.js` y ruta `GET /api/health`.
 
 ### Corregido – Base de datos (`database/salud360.sql`)
@@ -69,5 +69,5 @@ Primera versión estable registrada en Git. Corresponde al proyecto con la base 
 - 9 pruebas de integración de la API (`backend/test/api.test.js`).
 - 7 pruebas unitarias de Angular (agenda, historial, servicio de alertas).
 
-[Sin publicar]: https://github.com/USUARIO/Salud360/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/USUARIO/Salud360/releases/tag/v1.0.0
+[Sin publicar]: https://github.com/Jackssuwu/Salud360/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Jackssuwu/Salud360/releases/tag/v1.0.0
