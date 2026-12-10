@@ -21,7 +21,7 @@ Al publicar v1.1.0 todo este bloque pasa a la sección [1.1.0].
 ### Documentación
 - Guía de trabajo en equipo con Git y archivo de prueba para conflictos (`docs/GUIA_GIT_EQUIPO.md`, `docs/pruebas/`) (#1, PR #__) – @Jackssuwu
 - Guía de instalación con pgAdmin, configuración y solución de problemas (`docs/INSTALACION.md`) (#1, PR #__) – @Jackssuwu
-- _(Integrante 4)_ Documentación de la API, modelo de datos y manual de usuario (#4, PR #__) – @usuario4
+- Documentación de la API REST, modelo de datos con diagrama entidad-relación y manual de usuario por rol (`docs/API.md`, `docs/MODELO_DATOS.md`, `docs/MANUAL_USUARIO.md`) (#4) – @CarlosDaniel-pro
 
 ### Cambiado
 
