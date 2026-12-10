@@ -20,7 +20,7 @@ Roles sugeridos:
 
 | Integrante | Rol en Git | Rama | Issue |
 |---|---|---|---|
-| 1 (líder) | Crea el repositorio, protege `main`, publica las versiones; guía de instalación | `docs/guia-instalacion` | #1 |
+| 1 (líder) | Crea el repositorio, protege `main`, publica las versiones; guía de instalación | `rama/Toapanta` | #1 |
 | 2 | Desarrollo | `feature/autenticacion-jwt` | #2 |
 | 3 | Pruebas | `test/pruebas-y-ci` | #3 |
 | 4 | Documentación | `docs/manual-y-api` | #4 |
@@ -124,7 +124,7 @@ o desde GitHub → **Compare & pull request**. La plantilla `.github/pull_reques
 
 Después de cada merge, todos actualizan: `git switch main && git pull`.
 
-### Integrante 1 – `docs/guia-instalacion` (Issue #1)
+### Integrante 1 – `rama/Toapanta` (Issue #1)
 
 Además del repositorio y la versión `v1.0.0`, el líder agrega la documentación de trabajo del equipo y la guía de instalación. Esta rama conviene integrarla **primero**, porque los demás usan esta guía.
 
@@ -472,7 +472,7 @@ Guion sugerido (cada integrante muestra **su** pantalla y **su** usuario de GitH
 |---|---|---|
 | 0–1 | Todos | Presentación del equipo y del sistema |
 | 1–3 | Integrante 1 | Repositorio, estructura, README, .gitignore, commit inicial, tag `v1.0.0`, protección de `main` |
-| 3–5 | Integrante 1 | Issues creados, su rama `docs/guia-instalacion` con sus commits y PR, revisión que hizo |
+| 3–5 | Integrante 1 | Issues creados, su rama `rama/Toapanta` con sus commits y PR, revisión que hizo |
 | 5–7 | Integrante 2 | Su rama, commits y PR; revisión que hizo al PR de otro |
 | 7–9 | Integrante 3 | Su rama, pruebas, Actions en verde, revisión |
 | 9–11 | Integrante 4 | Su rama, documentación, revisión |
