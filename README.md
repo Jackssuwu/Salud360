@@ -65,6 +65,9 @@ Salud360/
 ├── docs/
 │   ├── INSTALACION.md       Instalación con pgAdmin y solución de problemas
 │   ├── GUIA_GIT_EQUIPO.md   Paso a paso de ramas, PR, conflicto y versiones
+│   ├── API.md               Endpoints de la API REST
+│   ├── MODELO_DATOS.md      Tablas, diagrama entidad-relación y triggers
+│   ├── MANUAL_USUARIO.md    Uso del sistema por rol
 │   ├── pruebas/             Archivo para el ejercicio de conflicto
 │   └── evidencias/          Capturas para el informe
 ├── .github/              Plantillas de issues y pull requests
