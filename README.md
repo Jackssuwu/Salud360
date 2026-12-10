@@ -2,6 +2,9 @@
 
 Salud360 es una aplicación web para la gestión de una clínica: administración de médicos, especialidades y recepcionistas, registro de pacientes, agendamiento de citas médicas con validación de horarios y elaboración del historial clínico con diagnósticos CIE-10.
 
+Proyecto de la asignatura **Ingeniería de Software** – Universidad Técnica de Machala.
+
+**Repositorio:** <https://github.com/Jackssuwu/Salud360>
 
 **Versión actual:** `v1.0.0` (09/12/2026) – ver [CHANGELOG.md](CHANGELOG.md)
 
@@ -9,12 +12,12 @@ Salud360 es una aplicación web para la gestión de una clínica: administració
 
 | # | Integrante | Usuario GitHub | Responsabilidad | Rama | Issue | Estado |
 |---|---|---|---|---|---|---|
-| 1 | Jackeline Toapanta | `JackelineMishell` | Repositorio, versión inicial `v1.0.0`, puesta en marcha y guía de instalación | `docs/guia-instalacion` | #1 | En progreso |
+| 1 | Jackeline Mishell Toapanta | `@Jackssuwu` | Repositorio, versión inicial `v1.0.0`, puesta en marcha y guía de instalación | `rama/Toapanta` | #1 | En revisión |
 | 2 | _Nombre Apellido_ | `@usuario2` | Autenticación JWT en la API y rutas protegidas por rol | `feature/autenticacion-jwt` | #2 | Pendiente |
 | 3 | _Nombre Apellido_ | `@usuario3` | Pruebas automáticas e integración continua (GitHub Actions) | `test/pruebas-y-ci` | #3 | Pendiente |
 | 4 | _Nombre Apellido_ | `@usuario4` | Documentación de la API, modelo de datos y manual de usuario | `docs/manual-y-api` | #4 | Pendiente |
 
-> Cada integrante actualiza su fila (nombre, usuario y estado) en su propia rama. 
+> Cada integrante actualiza su fila (nombre, usuario y estado) en su propia rama. Las instrucciones detalladas de cada tarea están en [docs/GUIA_GIT_EQUIPO.md](docs/GUIA_GIT_EQUIPO.md).
 
 ## Funcionalidades por rol
 
@@ -59,12 +62,19 @@ Salud360/
 │       └── shared/       Layout, navbar y componentes comunes
 ├── database/
 │   └── salud360.sql      Esquema, datos de prueba y triggers
+├── docs/
+│   ├── INSTALACION.md       Instalación con pgAdmin y solución de problemas
+│   ├── GUIA_GIT_EQUIPO.md   Paso a paso de ramas, PR, conflicto y versiones
+│   ├── pruebas/             Archivo para el ejercicio de conflicto
+│   └── evidencias/          Capturas para el informe
 ├── .github/              Plantillas de issues y pull requests
 ├── CHANGELOG.md          Registro de cambios por versión
 └── README.md
 ```
 
 ## Instalación y ejecución
+
+> Guía detallada paso a paso y solución de errores: [docs/INSTALACION.md](docs/INSTALACION.md)
 
 ### Requisitos
 
@@ -78,13 +88,21 @@ Salud360/
 3. Clic derecho en `salud360` → **Query Tool** → abrir `database/salud360.sql` → **Execute (F5)**.
 4. Comprobar en **salud360 → Schemas → public → Tables** que existen 14 tablas.
 
+Por consola: `createdb -U postgres salud360` y `psql -U postgres -d salud360 -f database/salud360.sql`.
+
+El script es re-ejecutable: borra y vuelve a crear el esquema `public`.
+
 ### 2. Backend
 
 ```bash
 cd backend
+copy .env.example .env      # Linux/Mac: cp .env.example .env
+# completar .env con la contraseña de PostgreSQL y un JWT_SECRET propio
 npm install
 npm start                   # http://localhost:3000
 ```
+
+Comprobación: <http://localhost:3000/api/health> debe responder `{"estado":"ok","baseDeDatos":"conectada"}`.
 
 ### 3. Frontend (en otra terminal)
 
