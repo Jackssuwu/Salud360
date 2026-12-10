@@ -11,7 +11,7 @@ Salud360 es una aplicación web para la gestión de una clínica: administració
 |---|---|---|---|---|---|---|
 | 1 | Jackeline Toapanta | `JackelineMishell` | Repositorio, versión inicial `v1.0.0`, puesta en marcha y guía de instalación | `docs/guia-instalacion` | #1 | En progreso |
 | 2 | _Nombre Apellido_ | `@usuario2` | Autenticación JWT en la API y rutas protegidas por rol | `feature/autenticacion-jwt` | #2 | Pendiente |
-| 3 | _Nombre Apellido_ | `@usuario3` | Pruebas automáticas e integración continua (GitHub Actions) | `test/pruebas-y-ci` | #3 | Pendiente |
+| 3 | Sebastian Jaramillo | `sxvxstxxn` | Pruebas automáticas e integración continua (GitHub Actions) | `test/pruebas-y-ci` | #3 | Pendiente |
 | 4 | _Nombre Apellido_ | `@usuario4` | Documentación de la API, modelo de datos y manual de usuario | `docs/manual-y-api` | #4 | Pendiente |
 
 > Cada integrante actualiza su fila (nombre, usuario y estado) en su propia rama. 
