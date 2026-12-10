@@ -1,0 +1,73 @@
+# Registro de cambios (CHANGELOG)
+
+Todos los cambios relevantes del proyecto se documentan en este archivo.
+El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
+
+## [Sin publicar]
+
+<!--
+Cada integrante agrega su línea en la sección que corresponda, dentro de su
+propia rama y antes de abrir el pull request. Formato:
+- Descripción breve del cambio (#issue, PR #número) – @usuario
+Al publicar v1.1.0 todo este bloque pasa a la sección [1.1.0].
+-->
+
+### Agregado
+- _(Integrante 2)_ Autenticación JWT en la API y rutas protegidas por rol (#2, PR #__) – @usuario2
+
+### Pruebas
+- _(Integrante 3)_ Pruebas de especialidades y recepcionistas; ejecución automática en GitHub Actions (#3, PR #__) – @usuario3
+
+### Documentación
+- _(Integrante 1)_ Guía de instalación con pgAdmin y solución de problemas (#1, PR #__) – @usuario1
+- _(Integrante 4)_ Documentación de la API, modelo de datos y manual de usuario (#4, PR #__) – @usuario4
+
+### Cambiado
+
+### Corregido
+
+## [1.0.0] - 2026-12-09
+
+Primera versión estable registrada en Git. Corresponde al proyecto con la base de datos y el código alineados y funcionando.
+
+### Agregado
+- Repositorio con estructura `backend/`, `frontend/`, `database/`, `docs/` y `.github/`.
+- `README.md` con descripción, instalación y flujo de trabajo; `.gitignore` que excluye dependencias y archivos `.env`.
+- Plantillas de GitHub para solicitudes de cambio, reportes de error y pull requests.
+- Guía del equipo (`docs/GUIA_GIT_EQUIPO.md`) y archivo de prueba para el ejercicio de conflictos.
+- Script `backend/scripts/cambiar-password.js` y ruta `GET /api/health`.
+
+### Corregido – Base de datos (`database/salud360.sql`)
+- El volcado original no se podía restaurar en PostgreSQL < 17 (`transaction_timeout`, `\restrict`); el nuevo script funciona en PostgreSQL 14+ y desde el Query Tool de pgAdmin.
+- Las contraseñas de `usuarios` estaban en texto plano (`hash_admin123`) y el inicio de sesión con bcrypt nunca funcionaba; ahora son hashes bcrypt.
+- Nombres de roles alineados con el frontend: `Doctor` → `Medico`, `Recepcion` → `Recepcionista`.
+- Columnas renombradas para coincidir con la API: `especialidad.nombres` → `nombre`, `diagnostico.clave` → `codigo`.
+- Estados de cita unificados (`Agendada`, `Finalizada`, `Cancelada`) con restricción `CHECK`; antes los triggers usaban mayúsculas y la API minúsculas, por lo que no se detectaban choques de citas.
+- Los triggers validaban el horario incluso al **cancelar o finalizar** una cita; si el horario del médico había cambiado, la cita no se podía cerrar. Ahora solo validan cuando la cita queda agendada y cambia su fecha, hora, médico, paciente o especialidad.
+- Los triggers de baja solo consideran citas futuras; se valida que el médico de la cita esté activo.
+- Se agregaron `historial_paciente.id_cita` y `fecha_registro`; la estatura se valida en metros (0–3) para que el IMC calculado sea correcto.
+- Restricciones `UNIQUE` (correo, persona por rol, médico-especialidad, rol-usuario) e índices para las consultas de agenda.
+- Jornadas de lunes a sábado para los médicos de prueba y citas de ejemplo para el día de carga y el siguiente.
+
+### Corregido – Backend
+- Las consultas apuntaban a tablas y columnas inexistentes (`usuario`, `correo_electronico`, `historial_medico`, `historial_diagnostico`, `medico.id_usuario`, `recepcionista.id_usuario`, `paciente.direccion`, `horario_medico.duracion`); se reescribieron según el esquema real.
+- Inicio de sesión por correo o nombre de usuario, verificando que la cuenta, la persona y el rol estén activos.
+- Las fechas se devuelven como `YYYY-MM-DD` y las horas como `HH:MM` (antes la zona horaria desplazaba el día de la cita).
+- Los errores de triggers y restricciones se devuelven como 400/409 con mensaje claro en lugar de 500.
+- Se agregó la ruta `DELETE /api/historiales/:id` que usaba el frontend.
+- Desactivar médicos o recepcionistas también bloquea su cuenta de acceso.
+- Se eliminó la dependencia nativa `bcrypt` (no se usaba y fallaba al instalar en Windows).
+- Separación `app.js` / `index.js`, validación de variables de entorno y archivo `.env.example`.
+
+### Corregido – Frontend
+- La agenda calculaba "hoy" en UTC; en Ecuador después de las 19:00 mostraba el día siguiente.
+- Al editar un historial se borraban sus diagnósticos; ahora se cargan los existentes.
+- El médico ve también sus citas finalizadas y canceladas en la agenda.
+- Pruebas unitarias desactualizadas (`tsconfig.spec.json` faltante y nombres de componentes incorrectos).
+
+### Pruebas
+- 9 pruebas de integración de la API (`backend/test/api.test.js`).
+- 7 pruebas unitarias de Angular (agenda, historial, servicio de alertas).
+
+[Sin publicar]: https://github.com/USUARIO/Salud360/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/USUARIO/Salud360/releases/tag/v1.0.0
