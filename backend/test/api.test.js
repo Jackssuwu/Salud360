@@ -13,12 +13,16 @@ const pool = require('../db');
 
 let servidor;
 let base;
+let token = '';  // token JWT del administrador, se obtiene en before()
 const PASSWORD = process.env.TEST_PASSWORD;
 
 async function api(metodo, ruta, cuerpo) {
     const r = await fetch(base + ruta, {
         method: metodo,
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+            'Content-Type': 'application/json',
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: cuerpo ? JSON.stringify(cuerpo) : undefined,
     });
     let datos = null;
@@ -40,6 +44,11 @@ before(async () => {
     }
     servidor = app.listen(0);
     base = `http://127.0.0.1:${servidor.address().port}`;
+
+    // La API está protegida con JWT: se inicia sesión como administrador
+    const login = await api('POST', '/api/auth/login', { correo: 'admin@salud360.com', contrasena: PASSWORD });
+    assert.equal(login.status, 200, 'No se pudo iniciar sesión como administrador');
+    token = login.datos.token;
 });
 
 after(async () => {
@@ -64,6 +73,30 @@ test('login de médico y recepcionista devuelve el rol esperado por el frontend'
     assert.equal(m.datos.usuario.rol_usuario, 'Medico');
     const r = await api('POST', '/api/auth/login', { correo: 'mruiz@salud360.com', contrasena: PASSWORD });
     assert.equal(r.datos.usuario.rol_usuario, 'Recepcionista');
+});
+
+test('sin token la API responde 401', async () => {
+    const r = await fetch(base + '/api/pacientes');
+    assert.equal(r.status, 401);
+    assert.equal((await r.json()).error, 'Token de acceso requerido');
+});
+
+test('con un token inválido o alterado la API responde 401', async () => {
+    const r = await fetch(base + '/api/pacientes', { headers: { Authorization: 'Bearer token-falso' } });
+    assert.equal(r.status, 401);
+    assert.equal((await r.json()).error, 'Sesión expirada o token inválido');
+});
+
+test('login y health siguen siendo públicos', async () => {
+    const h = await fetch(base + '/api/health');
+    assert.equal(h.status, 200);
+    const l = await fetch(base + '/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ correo: 'admin@salud360.com', contrasena: 'incorrecta' }),
+    });
+    assert.equal(l.status, 401); // credenciales incorrectas, no "token requerido"
+    assert.equal((await l.json()).error, 'Credenciales incorrectas');
 });
 
 test('login con contraseña incorrecta responde 401', async () => {

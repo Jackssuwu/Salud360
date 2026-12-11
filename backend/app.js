@@ -14,6 +14,29 @@ app.use(cors());
 app.use(express.json());
 
 // ---------------------------------------------------------------------
+// Autenticación JWT (Issue #2)
+// Todas las rutas /api exigen un token válido, excepto el login y health.
+// ---------------------------------------------------------------------
+const RUTAS_PUBLICAS = ['/auth/login', '/health'];
+
+/** Verifica el encabezado "Authorization: Bearer <token>" y guarda los datos del usuario en req.usuario. */
+function verificarToken(req, res, next) {
+    const [tipo, token] = (req.headers.authorization || '').split(' ');
+    if (tipo !== 'Bearer' || !token) {
+        return res.status(401).json({ error: 'Token de acceso requerido' });
+    }
+    try {
+        req.usuario = jwt.verify(token, process.env.JWT_SECRET);
+        next();
+    } catch {
+        return res.status(401).json({ error: 'Sesión expirada o token inválido' });
+    }
+}
+
+app.use('/api', (req, res, next) =>
+    RUTAS_PUBLICAS.includes(req.path) ? next() : verificarToken(req, res, next));
+
+// ---------------------------------------------------------------------
 // Utilidades
 // ---------------------------------------------------------------------
 
