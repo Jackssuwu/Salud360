@@ -13,7 +13,7 @@ Proyecto de la asignatura **Ingeniería de Software** – Universidad Técnica d
 | # | Integrante | Usuario GitHub | Responsabilidad | Rama | Issue | Estado |
 |---|---|---|---|---|---|---|
 | 1 | Jackeline Mishell Toapanta | `@Jackssuwu` | Repositorio, versión inicial `v1.0.0`, puesta en marcha y guía de instalación | `rama/Toapanta` | #1 | En revisión |
-| 2 | _Nombre Apellido_ | `@usuario2` | Autenticación JWT en la API y rutas protegidas por rol | `feature/autenticacion-jwt` | #2 | Pendiente |
+| 2 | Ybelisse Emely Ullauri Sánchez | `@YbelisseUS` | Autenticación JWT en la API y rutas protegidas por rol | `rama/Ullauri` | #2 | En revisión |
 | 3 | _Nombre Apellido_ | `@usuario3` | Pruebas automáticas e integración continua (GitHub Actions) | `test/pruebas-y-ci` | #3 | Pendiente |
 | 4 | _Nombre Apellido_ | `@usuario4` | Documentación de la API, modelo de datos y manual de usuario | `docs/manual-y-api` | #4 | Pendiente |
 

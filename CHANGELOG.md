@@ -13,7 +13,9 @@ Al publicar v1.1.0 todo este bloque pasa a la sección [1.1.0].
 -->
 
 ### Agregado
-- _(Integrante 2)_ Autenticación JWT en la API y rutas protegidas por rol (#2, PR #__) – @usuario2
+- Autenticación JWT en la API: todas las rutas `/api` exigen token, excepto el login y `/api/health` (`backend/app.js`) (#2) – @YbelisseUS
+- Interceptor `auth.interceptor.ts` que envía el token en cada petición y cierra la sesión ante un 401 (#2) – @YbelisseUS
+- Guard `rolGuard` que protege las rutas del frontend según el rol (Admin, Medico, Recepcionista) (#2) – @YbelisseUS
 
 ### Pruebas
 - _(Integrante 3)_ Pruebas de especialidades y recepcionistas; ejecución automática en GitHub Actions (#3, PR #__) – @usuario3
