@@ -193,3 +193,56 @@ test('crear médico con cuenta de acceso y luego iniciar sesión', async () => {
     const sinAcceso = await api('POST', '/api/auth/login', { correo, contrasena: 'clave123' });
     assert.equal(sinAcceso.status, 401);
 });
+
+// ---------------------------------------------------------------------
+// SC-003: registro de inasistencia (estado 'No asistió')
+// ---------------------------------------------------------------------
+async function pacienteDePrueba(sufijo) {
+    const cedula = (String(Date.now()) + sufijo).slice(-10);
+    const p = await api('POST', '/api/pacientes', {
+        cedula, nombres: 'Inasistencia', apellidos: 'Prueba ' + sufijo, telefono: '0990000000',
+        direccion: 'Machala', fecha_nacimiento: '1995-05-05', sexo: 'F'
+    });
+    assert.equal(p.status, 201, JSON.stringify(p.datos));
+    return p.datos.id_paciente;
+}
+
+test('SC-003: una cita vencida se marca como No asistió y queda cerrada', async () => {
+    const idPaciente = await pacienteDePrueba('1');
+    // Lunes ya pasado, dentro de la jornada del médico 1 (lunes a sábado 08:00-12:00)
+    const c = await api('POST', '/api/citas', { id_paciente: idPaciente, id_medico: 1, id_especialidad: 1,
+        fecha: '2026-06-01', hora_inicio: '11:00', hora_fin: '11:30', motivo: 'Prueba SC-003' });
+    assert.equal(c.status, 201, JSON.stringify(c.datos));
+
+    const r = await api('PATCH', `/api/citas/${c.datos.id_cita}/inasistencia`);
+    assert.equal(r.status, 200, JSON.stringify(r.datos));
+    const citas = await api('GET', '/api/citas');
+    assert.equal(citas.datos.find((x) => x.id_cita === c.datos.id_cita).estado, 'No asistió');
+
+    // Estado final: ya no se puede atender, cancelar, reprogramar ni repetir
+    for (const accion of ['atender', 'cancelar', 'inasistencia']) {
+        const otra = await api('PATCH', `/api/citas/${c.datos.id_cita}/${accion}`);
+        assert.equal(otra.status, 404, accion);
+    }
+    const repro = await api('PUT', `/api/citas/${c.datos.id_cita}`,
+        { fecha: '2026-06-02', hora_inicio: '11:00', hora_fin: '11:30' });
+    assert.equal(repro.status, 404);
+});
+
+test('SC-003: una cita que aún no termina responde 409 y sigue Agendada', async () => {
+    const idPaciente = await pacienteDePrueba('2');
+    const c = await api('POST', '/api/citas', { id_paciente: idPaciente, id_medico: 1, id_especialidad: 1,
+        fecha: proximoDiaHabil(), hora_inicio: '11:30', hora_fin: '12:00', motivo: 'Prueba SC-003' });
+    assert.equal(c.status, 201, JSON.stringify(c.datos));
+
+    const r = await api('PATCH', `/api/citas/${c.datos.id_cita}/inasistencia`);
+    assert.equal(r.status, 409);
+    const citas = await api('GET', '/api/citas');
+    assert.equal(citas.datos.find((x) => x.id_cita === c.datos.id_cita).estado, 'Agendada');
+    await api('PATCH', `/api/citas/${c.datos.id_cita}/cancelar`); // limpieza
+});
+
+test('SC-003: inasistencia sobre una cita inexistente responde 404', async () => {
+    const r = await api('PATCH', '/api/citas/999999/inasistencia');
+    assert.equal(r.status, 404);
+});

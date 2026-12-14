@@ -618,6 +618,30 @@ app.patch('/api/citas/:id/atender', (req, res) =>
 app.patch('/api/citas/:id/cancelar', (req, res) =>
     cambiarEstadoCita(req, res, 'Cancelada', 'Cita cancelada exitosamente'));
 
+// SC-003: registrar que el paciente no se presentó.
+// Solo se permite cuando la cita está 'Agendada' y su hora de fin ya pasó.
+app.patch('/api/citas/:id/inasistencia', async (req, res) => {
+    try {
+        const result = await pool.query(
+            `UPDATE cita_medica SET estado = 'No asistió'
+             WHERE id_cita = $1 AND estado = 'Agendada'
+               AND (fecha + hora_fin) <= LOCALTIMESTAMP
+             RETURNING id_cita`, [req.params.id]);
+        if (result.rowCount === 1) {
+            return res.json({ message: 'Inasistencia registrada' });
+        }
+        // No se actualizó: se distingue entre cita inexistente/cerrada y cita que aún no termina
+        const cita = await pool.query(
+            `SELECT estado FROM cita_medica WHERE id_cita = $1`, [req.params.id]);
+        if (cita.rowCount === 1 && cita.rows[0].estado === 'Agendada') {
+            return res.status(409).json({ error: 'La cita aún no termina; no se puede registrar la inasistencia' });
+        }
+        res.status(404).json({ error: 'Cita no encontrada o ya no está agendada' });
+    } catch (error) {
+        responderError(res, error, 'Error al registrar la inasistencia');
+    }
+});
+
 // =====================================================================
 // HISTORIAL MÉDICO
 // =====================================================================
@@ -851,7 +875,7 @@ app.get('/api/dashboard/estadisticas', async (req, res) => {
         const result = await pool.query(`
             SELECT (SELECT COUNT(*) FROM paciente WHERE estado = true)                 AS pacientes,
                    (SELECT COUNT(*) FROM cita_medica WHERE fecha = CURRENT_DATE
-                                                       AND estado <> 'Cancelada')      AS citas_hoy,
+                                                       AND estado NOT IN ('Cancelada', 'No asistió')) AS citas_hoy,
                    (SELECT COUNT(*) FROM especialidad WHERE estado = true)             AS especialidades`);
         const fila = result.rows[0];
         res.json({
