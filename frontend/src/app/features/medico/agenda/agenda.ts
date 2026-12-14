@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../../core/services/auth';
+import { puedeRegistrarInasistencia } from '../../../core/utils/estado-cita';
 
 @Component({
   selector: 'app-agenda',
@@ -288,6 +289,28 @@ cargarDatosDoctor() {
         this.cdr.detectChanges();
       },
       error: (err) => console.error('Error al actualizar estado', err)
+    });
+  }
+
+  // SC-003: habilita el botón «No asistió» solo para citas agendadas que ya terminaron
+  puedeMarcarInasistencia(cita: any): boolean {
+    return puedeRegistrarInasistencia(cita);
+  }
+
+  marcarInasistencia(cita: any) {
+    this.http.patch(`http://localhost:3000/api/citas/${cita.id || cita.id_cita}/inasistencia`, {}).subscribe({
+      next: () => {
+        cita.estado = 'No asistió';
+        this.filtrarCitasPorFecha(this.fechaSeleccionada);
+        this.mensajeAlerta = `Se registró la inasistencia de ${cita.paciente}.`;
+        this.mostrarAlertaFinalizada = true;
+        setTimeout(() => {
+          this.mostrarAlertaFinalizada = false;
+          this.cdr.detectChanges();
+        }, 4000);
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error('Error al registrar la inasistencia', err)
     });
   }
 

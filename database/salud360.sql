@@ -122,7 +122,7 @@ CREATE TABLE cita_medica (
     observaciones    TEXT,
     creado_en        TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT chk_cita_orden  CHECK (hora_inicio < hora_fin),
-    CONSTRAINT chk_cita_estado CHECK (estado IN ('Agendada', 'Finalizada', 'Cancelada'))
+    CONSTRAINT chk_cita_estado CHECK (estado IN ('Agendada', 'Finalizada', 'Cancelada', 'No asistió'))  -- 'No asistió': SC-003
 );
 
 CREATE TABLE historial_paciente (

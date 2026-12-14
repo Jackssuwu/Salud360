@@ -72,11 +72,12 @@ El token es un JWT firmado con `JWT_SECRET` y válido por 2 horas. El rol puede 
 | GET | `/citas` | Lista todas las citas | – |
 | GET | `/citas/hoy` | Citas del día | – |
 | GET | `/medico/citas` | Todas las citas, de la más reciente a la más antigua | – |
-| GET | `/medico/citas/:idUsuario` | Citas del médico; `?todas=true` incluye finalizadas y canceladas | – |
+| GET | `/medico/citas/:idUsuario` | Citas del médico; `?todas=true` incluye finalizadas, canceladas y no asistidas | – |
 | POST | `/citas` | Agenda una cita (201) | `{ id_paciente, id_medico, id_especialidad, fecha, hora_inicio, hora_fin, motivo, observaciones }` |
 | PUT | `/citas/:id` | Reprograma una cita agendada | `{ fecha, hora_inicio, hora_fin }` |
 | PATCH | `/citas/:id/atender` | Marca la cita como `Finalizada` | – |
 | PATCH | `/citas/:id/cancelar` | Marca la cita como `Cancelada` | – |
+| PATCH | `/citas/:id/inasistencia` | Marca la cita como `No asistió`. 409 si la cita aún no termina; 404 si no existe o ya no está agendada (SC-003) | – |
 
 Al crear o reprogramar una cita, la base de datos valida que el médico atienda esa especialidad, que la hora esté dentro de su jornada y que ni el médico ni el paciente tengan otra cita a la misma hora.
 

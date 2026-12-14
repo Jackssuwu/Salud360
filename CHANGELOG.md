@@ -5,6 +5,22 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [2.1.0] - 2026-12-13
+Cambio controlado SC-003 sobre la línea base `v2.0.0`.
+
+### Agregado
+- Estado de cita `No asistió` y endpoint `PATCH /api/citas/:id/inasistencia`, permitido solo cuando la cita ya terminó (SC-003)
+- Botón «No asistió» y filtro por ese estado en la agenda del médico y de la recepcionista (SC-003)
+- Script de migración `database/migraciones/v2.1.0_estado_no_asistio.sql` para bases creadas con v2.0.0 (SC-003)
+
+### Modificado
+- La restricción `chk_cita_estado` admite el nuevo estado; el dashboard no cuenta las inasistencias en «Citas de hoy» (SC-003)
+- `docs/API.md` y `docs/MODELO_DATOS.md`: nuevo endpoint y diagrama de estados de la cita (SC-003)
+
+### Pruebas
+- 3 pruebas de la API (cita vencida, cita no terminada y cita inexistente) y 3 pruebas unitarias de las reglas de estado en el frontend (SC-003)
+
+
 <!--
 Cada integrante agrega su línea en la sección que corresponda, dentro de su
 propia rama y antes de abrir el pull request. Formato:
@@ -71,5 +87,6 @@ Primera versión estable registrada en Git. Corresponde al proyecto de la semana
 - 9 pruebas de integración de la API (`backend/test/api.test.js`).
 - 7 pruebas unitarias de Angular (agenda, historial, servicio de alertas).
 
-[Sin publicar]: https://github.com/Jackssuwu/Salud360/compare/v1.0.0...HEAD
+[Sin publicar]: https://github.com/Jackssuwu/Salud360/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/Jackssuwu/Salud360/compare/v2.0.0...v2.1.0
 [1.0.0]: https://github.com/Jackssuwu/Salud360/releases/tag/v1.0.0
