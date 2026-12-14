@@ -113,7 +113,8 @@
                         <span class="badge px-3 py-1 rounded-pill" [ngClass]="{
                             'bg-warning-subtle text-warning': citaSeleccionada.estado === 'Agendada',
                             'bg-secondary-subtle text-secondary': citaSeleccionada.estado === 'Finalizada',
-                            'bg-danger-subtle text-danger': citaSeleccionada.estado === 'Cancelada'
+                            'bg-danger-subtle text-danger': citaSeleccionada.estado === 'Cancelada',
+                            'bg-dark-subtle text-dark': citaSeleccionada.estado === 'No asistió'
                         }" style="font-size: 0.75rem;">
                             {{ citaSeleccionada.estado }}
                         </span>
@@ -150,6 +151,9 @@
                     <button class="btn btn-danger-subtle text-danger flex-grow-1 fw-bold py-2 rounded-3 bg-opacity-10 border-0" [disabled]="citaSeleccionada.estado !== 'Agendada'" data-bs-toggle="modal" data-bs-target="#modalCancelarCita" (click)="prepararCancelacion(citaSeleccionada)">
                         Cancelar
                     </button>
+                    <button class="btn btn-outline-dark flex-grow-1 fw-bold py-2 rounded-3" [disabled]="!puedeMarcarInasistencia(citaSeleccionada)" (click)="marcarInasistencia(citaSeleccionada)" title="Disponible cuando la cita ya terminó">
+                        No asistió
+                    </button>
                 </div>
                 } @if (rolUsuario === 'Recepcionista') {
                 <div class="d-flex gap-2">
@@ -158,6 +162,9 @@
                     </button>
                     <button class="btn btn-danger flex-grow-1 fw-bold py-2 rounded-3 shadow-sm" [disabled]="citaSeleccionada.estado !== 'Agendada'" data-bs-toggle="modal" data-bs-target="#modalCancelarCita" (click)="prepararCancelacion(citaSeleccionada)">
                         Cancelar Cita
+                    </button>
+                    <button class="btn btn-outline-dark flex-grow-1 fw-bold py-2 rounded-3 shadow-sm" [disabled]="!puedeMarcarInasistencia(citaSeleccionada)" (click)="marcarInasistencia(citaSeleccionada)" title="Disponible cuando la cita ya terminó">
+                        No asistió
                     </button>
                 </div>
                 } } @else {
@@ -249,6 +256,7 @@
                     <option value="Agendada">Agendada / Pendiente</option>
                     <option value="Finalizada">Finalizada</option>
                     <option value="Cancelada">Cancelada</option>
+                    <option value="No asistió">No asistió</option>
                 </select>
             </div>
 
