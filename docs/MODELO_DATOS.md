@@ -46,7 +46,23 @@ erDiagram
 
 ## Restricciones importantes
 
-- `cita_medica.estado` solo admite `Agendada`, `Finalizada` o `Cancelada`.
+- `cita_medica.estado` solo admite `Agendada`, `Finalizada`, `Cancelada` o `No asistió` (SC-003).
+
+### Estados de una cita (SC-003)
+
+```mermaid
+stateDiagram-v2
+  [*] --> Agendada : POST /citas
+  Agendada --> Agendada : PUT /citas/:id (reprogramar)
+  Agendada --> Finalizada : PATCH atender / historial
+  Agendada --> Cancelada : PATCH cancelar
+  Agendada --> NoAsistio : PATCH inasistencia (solo si la cita ya terminó)
+  Finalizada --> [*]
+  Cancelada --> [*]
+  NoAsistio --> [*]
+```
+
+Los estados `Finalizada`, `Cancelada` y `No asistió` son finales: la cita ya no se puede modificar.
 - En citas y horarios, `hora_inicio` debe ser menor que `hora_fin`.
 - `historial_paciente.imc` es una columna generada: `peso / (estatura * estatura)`.
 - `estatura` debe estar entre 0 y 3 metros; `saturacion_o2` entre 0 y 100.
